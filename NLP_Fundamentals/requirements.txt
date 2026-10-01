@@ -1,0 +1,4 @@
+numpy
+# optional – only used for sanity checks / tests
+scikit-learn
+pytest
