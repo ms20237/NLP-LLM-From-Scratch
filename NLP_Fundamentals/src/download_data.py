@@ -10,6 +10,7 @@ from pathlib import Path
 
 URL = ("https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/"
        "packages/corpora/movie_reviews.zip")
+DATASET_PATH = "./NLP_Fundamentals/dataset"
 
 
 def init():
@@ -22,7 +23,7 @@ def init():
                             f"(Default: {URL})")
     
     parser.add_argument("--dataset_path",
-                        default="./NLP_Fundamentals/dataset",
+                        default=DATASET_PATH,
                         help="Directory where the output CSV will be stored. "
                             "The file is written as <dataset_path>/movie_reviews.csv. "
                             "(Default: ./NLP_Fundamentals/dataset)")
