@@ -5,11 +5,9 @@ TF-IDF:        X[i, j] = tf(i, j) * idf(j)   (then L2-normalised per row)
 
     idf(t) = ln( (1 + N) / (1 + df(t)) ) + 1       # "smooth" idf
 """
-from collections import Counter
-
 import numpy as np
-
-from .preprocessing import tokenize
+from collections import Counter
+from preprocessing import tokenize
 
 
 def make_ngrams(tokens: list[str], ngram_range=(1, 1)) -> list[str]:
