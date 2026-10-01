@@ -1,20 +1,34 @@
 """Run:  python -m src.train        (from the project root)"""
 import csv
-from pathlib import Path
-
 import numpy as np
+from pathlib import Path
+import argparse
 
-from .logistic_regression import LogisticRegression
-from .metrics import (accuracy, confusion_matrix, precision_recall_f1,
-                      train_test_split)
-from .vectorizers import CountVectorizer, TfidfVectorizer
+from logistic_regression import LogisticRegression
+from metrics import (accuracy, 
+                     confusion_matrix, 
+                     precision_recall_f1,
+                     train_test_split)
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
-BIG, TOY = DATA_DIR / "movie_reviews.csv", DATA_DIR / "toy_reviews.csv"
-DATA = BIG if BIG.exists() else TOY   # run `python -m src.download_data` for BIG
+from vectorizers import CountVectorizer, TfidfVectorizer
+
+DATASET_DIR = "./NLP_Fundamentals/dataset"
 
 
-def load_data(path=DATA):
+def init():
+    parser = argparse.ArgumentParser(description="Sentiment analysis from scratch: compares Bag-of-Words and TF-IDF features with a NumPy logistic regression classifier.")
+    parser.add_argument("--dataset_path",
+                        type=Path,
+                        default=DATASET_DIR,
+                        help="Folder containing movie_reviews.csv (real dataset, created by "
+                            "download_data.py) or toy_reviews.csv (small offline fallback). "
+                            "Each CSV needs 'review' and 'label' (positive/negative) columns. "
+                            f"Default: {DATASET_DIR}")
+    
+    return parser.parse_args()
+
+
+def load_data(path):
     texts, labels = [], []
     with open(path, newline="") as f:
         for row in csv.DictReader(f):
@@ -37,10 +51,14 @@ def evaluate(name, vectorizer, X_tr_txt, y_tr, X_te_txt, y_te):
     return vectorizer, clf, pred
 
 
-def main():
-    texts, y = load_data()
-    print(f"dataset: {DATA.name} ({len(texts)} reviews)")
-    if DATA == TOY:
+def main(dataset_path: str):
+    dataset_path = Path(dataset_path)
+    big, toy = dataset_path / "movie_reviews.csv", dataset_path / "toy_reviews.csv"
+    data = big if big.exists() else toy             # run `python -m src.download_data` for BIG
+
+    texts, y = load_data(data)
+    print(f"dataset: {data.name} ({len(texts)} reviews)")
+    if data == toy:
         print("(tiny toy data -> expect ~chance accuracy; run "
               "`python -m src.download_data` for the real dataset)")
     X_tr, y_tr, X_te, y_te = train_test_split(texts, y, test_size=0.25)
@@ -89,4 +107,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    args = init()
+    main(args.dataset_path)
