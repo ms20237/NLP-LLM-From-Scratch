@@ -1,0 +1,4 @@
+numpy
+torch
+matplotlib   # optional: only for explore.py --plot
+pytest       # optional: tests

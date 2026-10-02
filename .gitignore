@@ -3,3 +3,7 @@
 
 *dataset/
 *output/
+*runs/
+
+*.pytest_cache/
+*.pyc
