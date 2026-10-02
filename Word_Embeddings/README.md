@@ -1,4 +1,4 @@
-# 02 · Word Embeddings — Word2Vec Skip-Gram from Scratch (PyTorch)
+# Word Embeddings — Word2Vec Skip-Gram from Scratch (PyTorch)
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-red)
